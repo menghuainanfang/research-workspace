@@ -1,8 +1,8 @@
 # 移动网格研究与数值演示
 
-[科研工作库](../README.md) · [演示导航](index.html) · [文档分类](docs/README.md)
+[科研工作库](../README.md) · [演示导航](index.html) · [科研根文档](research-overview.html) · [文档分类](docs/README.md)
 
-当前交付为二维切向移动网格的完整优化流程，以及独立的长物理时间三重循环演示。边上节点沿边移动，四角固定。研究方向与导师任务保存在[研究方向与阅读计划](docs/research_overview.md)，本页按实际完成的程序和证据组织。
+当前交付为二维切向移动网格的完整优化流程，以及独立的长物理时间三重循环演示。边上节点沿边移动，四角固定。当前研究问题和阶段判断见[研究主档](docs/research_overview.md)，本页按实际完成的程序和证据组织。
 
 ## 当前演示
 
@@ -49,10 +49,10 @@ Python环境与外部FEALPy源码要求见[环境说明](docs/environment_audit.
 
 ## 验证与限制
 
-本轮49项Python测试、7项JavaScript测试和13个页面检查通过；长时间实验的网格继承差为0，记录网格保持正定向。详细误差和性能见[P2报告](docs/mentor_2026-10-23/three_loop_time_demo_v2.md)。
+P2 原验收记录中，49 项 Python 测试、7项JavaScript测试和13个页面检查通过；长时间实验的网格继承差为0，记录网格保持正定向。详细误差和性能见[P2报告](docs/mentor_2026-10-23/three_loop_time_demo_v2.md)。
 
-当前Burgers移动网格误差高于同初始固定网格基线；采用非守恒P1重分区，质量差单独记录。网格收敛、积分器成功和PDE残量达标分别判断。当前结果不构成三维算法或全离散能量稳定性证明。
+制造解 Burgers 在末时刻 $t=1.2$ 的移动网格与同初始固定网格 $L^2$ 误差分别为 0.0113968 与 0.00613188；采用非守恒P1重分区，质量差单独记录。网格收敛、积分器成功和PDE残量达标分别判断。当前结果不构成三维算法或全离散能量稳定性证明。
 
 ## 历史实验
 
-[E/F及旧诊断归档](results/README.md#历史对照)保留原始数值证据。旧E、G网址引导到当前P1；Poisson对照作为历史基线保留。[导师任务原文](docs/prompts/README.md)与[阅读计划](docs/research_overview.md)分开保存，完成状态由当前报告给出。
+[E/F及旧诊断归档](results/README.md#历史对照)保留原始数值证据。旧E、G网址引导到当前P1；Poisson对照作为历史基线保留。[导师任务原文](docs/prompts/README.md)与[研究主档](docs/research_overview.md)分开保存，完成状态由当前报告给出。
