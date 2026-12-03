@@ -93,9 +93,26 @@ test('complete library replays the exact accepted meshes and contains distinct r
   assert.equal(data.scenes.adaptive_budget.cap_reached,false);
 });
 
-test('all current E and Poisson pages expose only tangential moving cases',()=>{
-  for(const file of ['results/e_variational_mesh.html',
-    'results/mentor_2026-10-23/e_convergence/e_variational_mesh.html',
+test('legacy E and G entries lead to the current tangential optimization page', () => {
+  const target = 'mentor_2026-10-23/optimization_flow/index.html';
+  for (const filename of ['e_variational_mesh.html', 'g_huang2015_gallery.html']) {
+    const entry = fs.readFileSync(path.join(root, 'results', filename), 'utf8');
+    const refresh = entry.match(/<meta http-equiv="refresh" content="0;url=([^"]+)"/);
+    const link = entry.match(/<a href="([^"]+)"/);
+    assert.equal(refresh?.[1], target, filename + ' refresh target');
+    assert.equal(link?.[1], target, filename + ' fallback link');
+  }
+  const page = fs.readFileSync(path.join(root, 'results', target), 'utf8');
+  const payload = page.match(/<script id="flow-data" type="application\/json">([\s\S]*?)<\/script>/);
+  assert.ok(payload, 'P1 page contains its optimization data');
+  const data = JSON.parse(payload[1]);
+  for (const model of Object.values(data.cases)) {
+    assert.equal(model.config.boundary_mode, 'tangent', model.case);
+  }
+});
+
+test('full E and Poisson pages expose only tangential moving cases',()=>{
+  for(const file of ['results/mentor_2026-10-23/e_convergence/e_variational_mesh.html',
     'results/mentor_2026-10-23/p1_v2/e/e_variational_mesh.html']){
     const html=fs.readFileSync(path.join(root,file),'utf8');
     const data=JSON.parse(html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);

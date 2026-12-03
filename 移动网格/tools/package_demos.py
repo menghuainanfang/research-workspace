@@ -28,13 +28,25 @@ def main():
             "tests/test_poisson_mesh_comparison.py", "tests/test_fealpy_mesh_evolution.py", "docs/variational_mesh_visual.md",
             "docs/poisson_mesh_comparison.md", "requirements-lock-windows-py313.txt",
         ]
-        for prefix, suffixes in [("e_variational_mesh", ["html", "json", "png"]),
-                                  ("f_poisson_comparison", ["html", "json", "csv", "png"])]:
+        for prefix, suffixes in [("e_variational_mesh", ["json", "png"]),
+                                  ("f_poisson_comparison", ["json", "csv", "png"])]:
             files.extend(f"results/{prefix}.{suffix}" for suffix in suffixes)
         for relative in files:
             target = package / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / relative, target)
+        viewers = (
+            ("archive/e_variational_mesh_2026-10-17.html", "e_variational_mesh.html", "../../"),
+            ("f_poisson_comparison.html", "f_poisson_comparison.html", "../"),
+        )
+        for source, filename, navigation_prefix in viewers:
+            page = (ROOT / "results" / source).read_text(encoding="utf-8")
+            page = page.replace(
+                f'<a href="{navigation_prefix}demos/index.html">← 实验导航</a>',
+                '<a href="../index.html">← 演示包首页</a>',
+            ).replace(f'<a href="{navigation_prefix}index.html">研究入口</a>', "")
+            (package / "results" / filename).write_text(page, encoding="utf-8")
+
         assets = Path(__file__).with_name("demo_package")
         for source in assets.iterdir():
             shutil.copy2(source, package / source.name)
