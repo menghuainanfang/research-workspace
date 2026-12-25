@@ -4,6 +4,7 @@
 
 | 方向 | 入口 |
 |---|---|
+| 每周进度 | [周计划、实际产出与课程素材](移动网格/docs/weekly/README.md) |
 | 学位科研主线 | [研究主档](移动网格/docs/research_overview.md) · [科研根文档](移动网格/research-overview.html) · [数学基础与科研路线](移动网格/docs/变分移动网格_数学基础与科研路线.md) |
 | 移动网格数值实验 | [演示导航](移动网格/index.html) · [实验与复现](移动网格/README.md) · [原始数据索引](移动网格/results/README.md) |
 | 学习练手项目 | [项目导航](学习练手项目/index.html) · [二维 Burgers](学习练手项目/burgers-lab/README.md) · [CDR 交付归档](学习练手项目/cdr-solver/README.md) |
